@@ -245,6 +245,8 @@ dialog::backdrop { background: #000c; backdrop-filter: blur(4px); }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .player { aspect-ratio: 16 / 9; width: 100%; background: #000; border-bottom: 1px solid var(--line); }
 .player iframe, .player #kp, .player #kp iframe { width: 100%; height: 100%; border: 0; display: block; }
+.player.pfs { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; height: 100dvh !important; max-width: none !important; aspect-ratio: auto !important; z-index: 2147483000 !important; border-radius: 0 !important; margin: 0 !important; background: #000; }
+html.pfs-lock, html.pfs-lock body { overflow: hidden !important; }
 .player { position: relative; }
 .p-msg { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center; padding: 16px; color: #fff; font-size: 14px; background: #000c; z-index: 2; }
 .p-msg .btn { justify-self: center; }
@@ -926,7 +928,8 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
     state.progress.set(movieId, row);
     await sb.from("watch_progress").upsert(row);
   }
-  const watermarkText = () => { const u = state.user; if (!u) return ""; if (u.phone) return "+" + String(u.phone).replace(/^(\d{3})(\d{2})\d{4}(\d{2})$/, "$1 $2••••$3"); return String(u.email || "").replace(/^(.{2}).*(@.*)$/, "$1•••$2"); };
+  // Усан тэмдэг: хэрэглэгчийн ID (богино) + утасны дугаарын хэсэг — бичлэг тараасан хүнийг тодорхойлно
+  const watermarkText = () => { const u = state.user; if (!u) return ""; const id = "ID " + String(u.id || "").replace(/-/g, "").slice(0, 6).toUpperCase(); const who = u.phone ? String(u.phone).replace(/^976/, "").replace(/^(\d{2})\d{4}(\d{2})$/, "$1••••$2") : String(u.email || "").replace(/^(.{2}).*(@.*)$/, "$1•••$2"); return who ? id + " · " + who : id; };
   let kinescopeApi = null;
   function loadKinescopeApi() {
     if (kinescopeApi) return kinescopeApi;
@@ -964,9 +967,13 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
       const factory = await loadKinescopeApi();
       if (!document.getElementById("playerBox")) return;
       box.innerHTML = `<div id="kp"></div>`;
-      const player = await factory.create("kp", { url: src, size: { width: "100%", height: "100%" }, behavior: { autoPlay: true, localStorage: false }, ui: wm ? { watermark: { text: wm, mode: "random", scale: 0.6 } } : {} });
+      const player = await factory.create("kp", { url: src, size: { width: "100%", height: "100%" }, behavior: { autoPlay: true, localStorage: false, fullscreenFallback: "pseudo" }, ui: wm ? { watermark: { text: wm, mode: "random", scale: 0.5 } } : {} });
       const k = state.kp = { player, movieId: m.id, epId, last: 0, dur: 0, pos: 0, isLast, trailer: !!playing.trailer };
       const E = player.Events || {};
+      // Бүтэн дэлгэц: iPhone дээр native бүтэн дэлгэц усан тэмдгийг алга болгодог тул хуудсан дотор бүтэн дэлгэц (pseudo) хийнэ
+      const setPfs = (on) => { box.classList.toggle("pfs", !!on); document.documentElement.classList.toggle("pfs-lock", !!on); };
+      player.on(E.FullscreenChange || "fullscreenchange", (ev) => setPfs(ev?.data?.isFullscreen));
+      k.unPfs = () => setPfs(false);
       // Тоглуулагч 15 секундэд ачаалагдахгүй бол хоосон хар дэлгэц үлдээхгүй — дахин оролдох товч гаргана
       let ready = false;
       const markReady = () => { ready = true; box.querySelector(".p-msg")?.remove(); };
@@ -990,6 +997,7 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
   }
   async function stopPlayer() {
     const k = state.kp; state.kp = null; if (!k) return;
+    try { k.unPfs?.(); } catch {}
     if (k.trailer) { try { k.player.destroy?.(); } catch {} return; }
     try { const t = await k.player.getCurrentTime(); if (t > 0) await saveProgress(k.movieId, k.epId, t, k.dur, k.isLast); } catch {}
     try { k.player.destroy?.(); } catch {}
