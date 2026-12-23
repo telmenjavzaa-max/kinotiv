@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="mn">
-<head>
+<head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Кино ТиВ демо</title>
@@ -214,7 +214,7 @@ const D=[
 ].map((r,i)=>({id:i,t:r[0],n:r[1],g:r[2],h:r[3],s:r[4],b:r[5],y:r[6],v:[4820,9310,15400,3870,6120,2540,12800,7430,3100,2280,10950,5560][i]}));
 const $=id=>document.getElementById(id),esc=x=>String(x).replace(/[<>&"]/g,m=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[m]));
 const rnd=s=>()=>(s=(s*9301+49297)%233280)/233280;
-const poster=(d,wide)=>`<img src="img/p${d.id}.jpg" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center ${wide?'25%':'center'}">`;
+const poster=(d,wide)=>`<img src="../img/p${d.id}.jpg" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center ${wide?'25%':'center'}">`;
 const posterSvg=(d,wide)=>{const W=wide?160:100,H=wide?100:150,R=rnd(d.id*97+13),[h1,h2]=d.h;let sky='';for(let x=0;x<W;){const w=4+R()*10,h=10+R()*(H*.28);sky+=`<rect x="${x.toFixed(1)}" y="${(H-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="hsl(${h2} 45% 8%)"/>`;x+=w+1}
  const cx=W*(.25+R()*.5),fy=H*.62,s=H/150;
  const fig=(x,k)=>`<g transform="translate(${x} ${fy}) scale(${s*k})" fill="hsl(${h2} 50% 6%)"><circle cx="0" cy="-34" r="9"/><path d="M-14 -22 Q0 -28 14 -22 L18 30 L-18 30Z"/></g>`;
