@@ -1515,7 +1515,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     const dl = +(new URLSearchParams(location.search).get("m") || (location.hash.match(/m=(\d+)/) || [])[1] || 0);
     if (dl && state.movies.some((x) => x.id === dl)) openMovie(dl);
     // Сайтад ороход 3 секундын дараа багцын үнийг харуулна (табд 1 удаа; эрхтэй хүнд, кино шууд нээсэн үед харуулахгүй)
-    setTimeout(() => {
+    if (false) setTimeout(() => { // Сайт нээхэд гардаг үнийн саналыг унтраасан
       try { if (sessionStorage.getItem("ko.plansShown")) return; } catch {}
       const busy = [...document.querySelectorAll("dialog")].some((d) => d.open);
       const hasSub = state.ents.some((e) => e.movie_id == null && new Date(e.expires_at).getTime() > Date.now());
