@@ -507,7 +507,6 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     </div>
     <nav class="dchips" aria-label="Ангилал">
       <button data-view="home" aria-current="page">Бүгд</button>
-      <button data-view="series">Цуврал</button>
       <button data-view="new">Шинэ</button>
       <button data-view="top">Топ үзэлттэй</button>
       <button data-jump="rank">Топ 10</button>
@@ -578,7 +577,6 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     <div>
       <h4>Үзэх</h4>
       <p><a href="#" data-view="new">Шинээр нэмэгдсэн</a></p>
-      <p><a href="#" data-view="series">Цуврал</a></p>
       <p><a href="#" data-view="top">Топ үзэлттэй</a></p>
     </div>
     <div>
@@ -877,7 +875,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
   }
   const genreList = () => {
     const c = new Map();
-    state.movies.forEach((m) => tagsOf(m).forEach((t) => { if (!/18/.test(t)) c.set(t, (c.get(t) || 0) + 1); }));
+    state.movies.forEach((m) => tagsOf(m).forEach((t) => { if (!/18/.test(t) && !/^цуврал$/i.test(t)) c.set(t, (c.get(t) || 0) + 1); }));
     return [...c.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
   };
   function genreRow() {
