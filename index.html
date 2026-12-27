@@ -760,6 +760,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
   const adultOK = () => { try { return sessionStorage.getItem("kz.adult18") === "1"; } catch { return false; } };
   let ageNext = null;
   function confirmAge(next) {
+    return true; // Кино ТиВ 18+ сайт биш — насны асуулт асуухгүй
     if (adultOK()) return true;
     ageNext = next || null;
     const d = $("#ageDlg"); if (!d.open) d.showModal();
