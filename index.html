@@ -464,6 +464,16 @@ nav.mob button[aria-current="page"] { color: var(--red); }
 .ep.cur { background: #0a1733; }
 @media (max-width: 720px) { #buyBtn { padding: 0 14px; font-size: 14px; } #userBtn span { display: none; } #userBtn { width: 44px; padding: 0; justify-content: center; } }
 @media (max-width: 420px) { .brand img { height: 24px; } #buyBtn { padding: 0 12px; } }
+.ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 12px; }
+@media (max-width: 720px) { .ggrid { grid-template-columns: repeat(var(--mc, 2), minmax(0, 1fr)); gap: 14px 8px; } .gsec .track { grid-auto-columns: calc((100% - (var(--mc, 2) - 1) * 10px) / var(--mc, 2) - 6px); } .ggrid .card .name { font-size: 13px; } }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+.fcard { display: flex; gap: 12px; align-items: stretch; text-align: left; padding: 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.fcard .fn { flex: none; width: 36px; font: 800 30px/1 var(--title); color: var(--gold); align-self: center; text-align: center; }
+.fcard .fimg { flex: none; width: 92px; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+.fcard .fimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fcard .ftx { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.fcard b { font-size: 16px; } .fcard small { color: var(--muted); font-size: 13px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ftags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; } .ftags i { font-style: normal; font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--surface-2); color: var(--fg); }
 </style>
 </head>
 <body>
@@ -795,7 +805,8 @@ nav.mob button[aria-current="page"] { color: var(--red); }
   // ---------- Өгөгдөл ----------
   async function loadMovies() {
     if (!sb) return [];
-    const { data, error } = await sb.from("movies").select("*, episodes(count)").eq("published", true);
+    const [{ data, error }, gr] = await Promise.all([sb.from("movies").select("*, episodes(count)").eq("published", true), sb.from("genres").select("*").eq("active", true).order("sort").order("id")]);
+    state.genres = gr.error ? null : (gr.data || []);
     if (error) { console.warn(error.message); return []; }
     return (data || []).map((m) => ({ ...m, ep_count: m.episodes?.[0]?.count || 0 }));
   }
@@ -875,6 +886,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     return `<section class="price"><div><b>Бүх кино, бүх цуврал</b><p>${ps.map((p) => `${esc(p.title.replace(/ багц$/i, ""))} <em>${fmt(p.amount)}</em>`).join(" · ")}${state.movies.some((m) => m.trailer_url) ? " · трейлер үнэгүй" : ""}</p></div><button class="btn gold" data-buy>Эрх авах</button></section>`;
   }
   const genreList = () => {
+    if (state.genres && state.genres.length) return state.genres.map((g) => g.name).filter((n) => state.movies.some((m) => tagsOf(m).includes(n)));
     const c = new Map();
     state.movies.forEach((m) => tagsOf(m).forEach((t) => { if (!/18/.test(t) && !/^цуврал$/i.test(t)) c.set(t, (c.get(t) || 0) + 1); }));
     return [...c.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
@@ -885,6 +897,16 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     const list = state.movies.filter((m) => tagsOf(m).includes(state.gsel)).sort(byNew);
     return `<div class="genres">${gs.map((g) => `<button data-g="${esc(g)}" aria-pressed="${g === state.gsel}">${esc(g)}</button>`).join("")}</div>
       <div class="track-wrap" style="margin-top:14px"><div class="track">${list.map(cardHTML).join("")}</div></div>`;
+  }
+  function genreSection(g, all) {
+    const list = all.filter((m) => tagsOf(m).includes(g.name)).sort(byNew);
+    if (!list.length) return "";
+    const head = `<div class="row-head"><h3>${esc(g.name)}</h3><button data-g="${esc(g.name)}" data-jump="genre">Бүгд ›</button></div>`;
+    if (g.featured) {
+      return `<section class="row gsec feat">${head}<div class="fgrid">${list.slice(0, 10).map((m, i) => `<button class="fcard" data-open="${m.id}"><span class="fn">${i + 1}</span><span class="fimg">${m.poster_url ? `<img src="${esc(m.poster_url)}" alt="" loading="lazy">` : ""}</span><span class="ftx"><b>${esc(m.title)}</b>${m.description ? `<small>${esc(m.description)}</small>` : ""}<span class="ftags">${tagsOf(m).slice(0, 3).map((t) => `<i>${esc(t)}</i>`).join("")}</span></span></button>`).join("")}</div></section>`;
+    }
+    if (g.style === "grid") return `<section class="row gsec">${head}<div class="ggrid" style="--mc:${g.mobile_cols || 2}">${list.map(cardHTML).join("")}</div></section>`;
+    return `<section class="row gsec">${head}<div class="track-wrap"><div class="track" style="--mc:${g.mobile_cols || 2}">${list.map(cardHTML).join("")}</div></div></section>`;
   }
   function renderRows() {
     const all = state.movies;
@@ -897,6 +919,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     const top = [...all].filter((m) => m.views > 0).sort(byTop).slice(0, 10);
     html += rowHTML("Топ үзэлттэй", adultLast(top.length >= 3 ? top : [...all].sort(byTop).slice(0, 10)), "top", "top");
     if (state.user && state.favs.size) html += rowHTML("Миний жагсаалт", all.filter((m) => state.favs.has(m.id)), "favs");
+    (state.genres || []).filter((g) => g.show_home || g.featured).forEach((g) => { html += genreSection(g, all); });
     if (all.length) {
       html += `<section class="row" id="genre"><div class="row-head"><h3>Төрлөөр үзэх</h3></div><div id="genreBox">${genreRow()}</div></section>`;
       html += `<section class="top10" id="rank"><div class="sh"><h2>Топ 10</h2><small id="rsub"></small></div>
@@ -1470,7 +1493,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     const t = (q) => e.target.closest(q); let el;
     if ((el = t("[data-buy]"))) { e.preventDefault(); openSubPaywall(); return; }
     if ((el = t("[data-me]"))) { e.preventDefault(); e.stopPropagation(); if (!state.user) { openAuth(); return; } scrollTo({ top: 0, behavior: "smooth" }); $("#menu").hidden = false; return; }
-    if ((el = t("[data-g]"))) { state.gsel = el.dataset.g; $("#genreBox").innerHTML = genreRow(); return; }
+    if ((el = t("[data-g]"))) { state.gsel = el.dataset.g; const gb = $("#genreBox"); if (gb) gb.innerHTML = genreRow(); if (!el.dataset.jump) return; }
     if ((el = t("[data-rd]"))) { paintRank(+el.dataset.rd); return; }
     if ((el = t("[data-jump]"))) {
       e.preventDefault(); const id = el.dataset.jump;

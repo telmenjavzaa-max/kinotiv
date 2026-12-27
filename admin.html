@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <style>
+[hidden]{display:none!important}
 /* Layout: удирдлагын самбар — дээр нь гарчиг ба таб, доор нь хүснэгт/карт; засварлах цонх dialog-оор */
 :root {
   --bg: #060b18; --surface: #0e1830; --surface-2: #15213d; --line: #1f2e52;
@@ -157,6 +158,7 @@ dialog::backdrop { background: #000c; }
     <nav class="tabs" role="tablist">
       <button class="tab" role="tab" data-tab="overview" aria-selected="true">Хяналт</button>
       <button class="tab" role="tab" data-tab="movies" aria-selected="false">Кино, цуврал</button>
+      <button class="tab" role="tab" data-tab="genres" aria-selected="false">Төрөл</button>
       <button class="tab" role="tab" data-tab="plans" aria-selected="false">Багц</button>
       <button class="tab" role="tab" data-tab="revenue" aria-selected="false">Орлого</button>
       <button class="tab" role="tab" data-tab="payments" aria-selected="false">Төлбөр</button>
@@ -201,6 +203,34 @@ dialog::backdrop { background: #000c; }
         <thead><tr><th>Хэрэглэгч</th><th>Бүртгүүлсэн</th><th>Сүүлд орсон</th><th>Багц</th><th>Түрээс</th><th></th></tr></thead>
         <tbody id="userRows"></tbody>
       </table></div>
+    </section>
+
+    <section id="tab-genres" hidden>
+      <div class="toolbar" style="justify-content:space-between">
+        <h2 style="margin:0;font-size:20px" id="gHead">Киноны төрөл</h2>
+        <div class="actions" style="margin:0"><button class="btn" id="gList" hidden>Жагсаалт</button><button class="btn primary" id="gNew">+ Шинээр нэмэх</button></div>
+      </div>
+      <div id="gTable" class="table-wrap"><table>
+        <thead><tr><th>№</th><th>Нэр</th><th>Холбоосын нэр</th><th>Утсанд мөрөнд</th><th>Хэв маяг</th><th>Эрэмбэ</th><th>Нүүрэнд</th><th>Онцлох</th><th>Кино</th><th></th></tr></thead>
+        <tbody id="gRows"></tbody>
+      </table></div>
+      <form id="gForm" hidden style="display:grid;gap:14px;max-width:900px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+          <label class="f">Нэр<input id="gName" required maxlength="40" placeholder="Тулаант"></label>
+          <label class="f">Холбоосын нэр<input id="gSlug" maxlength="40" placeholder="tulaant"></label>
+          <label class="f">Утасны нэг мөрөнд харагдах карт<select id="gCols"><option value="2">2 — тал тал</option><option value="3">3 — гурван багана</option><option value="4">4 — дөрвөн багана</option></select></label>
+          <label class="f">Эрэмбэ<input id="gSort" type="number" step="1" value="0"></label>
+        </div>
+        <label class="f">Нүүр хуудасны хэсгийн хэв маяг<select id="gStyle"><option value="row">Хажуу тийш гүйдэг эгнээ</option><option value="grid">Дээш доош (Grid)</option></select></label>
+        <span class="hint" style="margin-top:-8px">«Хажуу тийш» — нэг эгнээнд хуруугаараа хажуу тийш гүйлгэнэ. «Дээш доош» — дээрх тоогоор багана болж доошоо цувна.</span>
+        <label class="check"><input type="checkbox" id="gActive" checked> Идэвхтэй</label>
+        <label class="check"><input type="checkbox" id="gHome"> Нүүр хуудсанд харуулах</label>
+        <span class="hint" style="margin-top:-8px">Идэвхтэй төрлүүд «Төрлөөр үзэх» хэсэгт гарна. Энийг чагталбал нүүр хуудсанд тусдаа хэсэг болж гарна.</span>
+        <label class="check"><input type="checkbox" id="gFeat"> Онцлох төрөл</label>
+        <span class="hint" style="margin-top:-8px">Нүүр хуудсанд кинонууд дугаарласан, зураг, тайлбар, төрлийн шошготой том картаар харагдана.</span>
+        <p class="msg" id="gMsg"></p>
+        <div class="actions" style="justify-content:flex-start"><button class="btn primary" id="gSave">Хадгалах</button></div>
+      </form>
     </section>
 
     <section id="tab-admins" hidden>
@@ -439,19 +469,78 @@ dialog::backdrop { background: #000c; }
     const { data: isAdmin, error } = await sb.rpc("is_admin");
     if (error || !isAdmin) return gate("Эрх хүрэлцэхгүй", "Энэ аккаунтад админ эрх байхгүй байна.", false);
     $("#gate").hidden = true; $("#app").hidden = false;
-    await Promise.all([loadOverview(), loadMovies(), loadPlans()]);
+    await Promise.all([loadOverview(), loadMovies(), loadPlans()]); loadGenres();
   }
 
   // ---------- Таб ----------
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach((x) => x.setAttribute("aria-selected", x === t));
-    ["overview", "movies", "plans", "revenue", "payments", "users", "admins"].forEach((n) => ($("#tab-" + n).hidden = n !== t.dataset.tab));
+    ["overview", "movies", "genres", "plans", "revenue", "payments", "users", "admins"].forEach((n) => ($("#tab-" + n).hidden = n !== t.dataset.tab));
     if (t.dataset.tab === "overview") loadOverview();
     if (t.dataset.tab === "revenue") loadRevenue();
     if (t.dataset.tab === "payments") loadPayments();
     if (t.dataset.tab === "users") loadUsers();
     if (t.dataset.tab === "admins") loadAdmins();
+    if (t.dataset.tab === "genres") { gShow("list"); loadGenres(); }
   }));
+
+  // ---------- Төрөл ----------
+  state.genres = [];
+  let gEdit = null;
+  const slugify = (t) => { const m = { а:"a",б:"b",в:"v",г:"g",д:"d",е:"e",ё:"yo",ж:"j",з:"z",и:"i",й:"i",к:"k",л:"l",м:"m",н:"n",о:"o",ө:"u",п:"p",р:"r",с:"s",т:"t",у:"u",ү:"u",ф:"f",х:"h",ц:"ts",ч:"ch",ш:"sh",щ:"sh",ъ:"",ы:"y",ь:"",э:"e",ю:"yu",я:"ya" }; return String(t).toLowerCase().split("").map((c) => m[c] ?? c).join("").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+  async function loadGenres() {
+    const { data, error } = await sb.from("genres").select("*").order("sort").order("id");
+    if (error) { toast("Төрөл ачаалж чадсангүй: " + error.message); return; }
+    state.genres = data || [];
+    const cnt = (g) => state.movies.filter((m) => m.genre === g || (m.tags || []).includes(g)).length;
+    $("#gRows").innerHTML = state.genres.map((g, i) => `<tr>
+      <td class="num">${i + 1}</td><td><b>${esc(g.name)}</b>${g.active ? "" : ' <span class="pill off">идэвхгүй</span>'}</td>
+      <td>${esc(g.slug || "")}</td><td class="num">${g.mobile_cols}</td><td>${g.style === "grid" ? "Дээш доош" : "Хажуу тийш"}</td><td class="num">${g.sort}</td>
+      <td>${g.show_home ? '<span class="pill ok">Тийм</span>' : "Үгүй"}</td><td>${g.featured ? '<span class="pill warn">Тийм</span>' : "Үгүй"}</td><td class="num">${cnt(g.name)}</td>
+      <td style="white-space:nowrap"><button class="btn sm" data-gedit="${g.id}">Засах</button> <button class="btn sm danger" data-gdel="${g.id}">Устгах</button></td></tr>`).join("")
+      || `<tr><td colspan="10" class="empty">Одоогоор төрөл алга. "+ Шинээр нэмэх" дарна уу.</td></tr>`;
+  }
+  function gShow(v, g) {
+    $("#gTable").hidden = v !== "list"; $("#gForm").hidden = v !== "form"; $("#gList").hidden = v === "list";
+    $("#gHead").textContent = v === "list" ? "Киноны төрөл" : g ? "Төрөл засах" : "Шинэ төрөл";
+    if (v !== "form") return;
+    gEdit = g || null; $("#gMsg").textContent = "";
+    $("#gName").value = g?.name || ""; $("#gSlug").value = g?.slug || ""; $("#gCols").value = String(g?.mobile_cols || 2);
+    $("#gSort").value = g?.sort ?? (state.genres.length + 1); $("#gStyle").value = g?.style || "row";
+    $("#gActive").checked = g ? g.active : true; $("#gHome").checked = !!g?.show_home; $("#gFeat").checked = !!g?.featured;
+    $("#gName").focus();
+  }
+  $("#gNew").addEventListener("click", () => gShow("form"));
+  $("#gList").addEventListener("click", () => gShow("list"));
+  $("#gName").addEventListener("input", () => { if (!gEdit?.slug) $("#gSlug").value = slugify($("#gName").value); });
+  let gDelId = null;
+  $("#gRows").addEventListener("click", (e) => {
+    const ed = e.target.closest("[data-gedit]"), dl = e.target.closest("[data-gdel]");
+    if (ed) gShow("form", state.genres.find((g) => g.id === +ed.dataset.gedit));
+    if (dl) { const g = state.genres.find((x) => x.id === +dl.dataset.gdel); gDelId = g.id; $("#confirmText").textContent = `"${g.name}" төрлийг устгана. Кинонуудаас энэ шошгыг мөн хасна (кино өөрөө устахгүй).`; $("#confirmDlg").showModal(); }
+  });
+  $("#confirmYes").addEventListener("click", async (e) => {
+    if (!gDelId) return; e.stopImmediatePropagation();
+    const g = state.genres.find((x) => x.id === gDelId); gDelId = null; $("#confirmDlg").close();
+    const r1 = await sb.rpc("admin_rename_genre", { _old: g.name, _new: "" });
+    const r2 = await sb.from("genres").delete().eq("id", g.id);
+    if (r1.error || r2.error) { toast("Устгаж чадсангүй: " + (r1.error || r2.error).message); return; }
+    toast("Устгагдлаа"); await loadMovies(); loadGenres();
+  }, true);
+  $("#gForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("#gName").value.trim(); if (!name) return;
+    const row = { name, slug: $("#gSlug").value.trim() || slugify(name), mobile_cols: +$("#gCols").value, sort: +$("#gSort").value || 0, style: $("#gStyle").value,
+      active: $("#gActive").checked, show_home: $("#gHome").checked, featured: $("#gFeat").checked };
+    $("#gSave").disabled = true;
+    try {
+      if (gEdit && gEdit.name !== name) { const { error } = await sb.rpc("admin_rename_genre", { _old: gEdit.name, _new: name }); if (error) throw error; }
+      const { error } = gEdit ? await sb.from("genres").update(row).eq("id", gEdit.id) : await sb.from("genres").insert(row);
+      if (error) throw error;
+      toast("Хадгалагдлаа"); await loadMovies(); await loadGenres(); gShow("list");
+    } catch (err) { $("#gMsg").className = "msg err"; $("#gMsg").textContent = err.message?.includes("duplicate") ? "Ийм нэртэй төрөл аль хэдийн байна." : (err.message || String(err)); }
+    finally { $("#gSave").disabled = false; }
+  });
 
   // ---------- Кинонууд ----------
   async function loadMovies() {
@@ -494,7 +583,7 @@ dialog::backdrop { background: #000c; }
     $("#eSave").textContent = series && !state.editing ? "Хадгалаад анги нэмэх" : "Хадгалах";
   }
   function renderTags() {
-    const all = [...new Set([...CAT_TAGS, ...state.tags])];
+    const all = [...new Set([...(state.genres?.length ? state.genres.map((g) => g.name) : CAT_TAGS), ...state.tags])];
     $("#eTags").innerHTML = all.map((t) => `<button type="button" data-tag="${esc(t)}" aria-pressed="${state.tags.includes(t)}">${esc(t)}</button>`).join("");
   }
   $("#eTags").addEventListener("click", (e) => { const b = e.target.closest("[data-tag]"); if (!b) return; const t = b.dataset.tag; state.tags = state.tags.includes(t) ? state.tags.filter((x) => x !== t) : [...state.tags, t]; renderTags(); });
