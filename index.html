@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
 <style>
 :root {
   --bg: #060b18;
@@ -383,6 +383,88 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } #splash .kz-glint, #splash .kz-draw { display: none; } }
 </style>
+<style id="demo-skin">
+:root { --bg:#050b1a; --bg-2:#050b1a; --surface:#0c1730; --surface-2:#13214a; --line:#1f3566; --fg:#eef3ff; --muted:#9fb0cf; --red:#2d7dff; --red-2:#1d5fd6; --gold:#f4c15d; --ui: Rubik, system-ui, sans-serif; --title: "Playfair Display", Georgia, serif; --radius:14px; }
+body { background: var(--bg); font-size: 16px; padding-bottom: 76px; }
+/* Толгой */
+header.top { background: color-mix(in srgb, var(--bg) 94%, transparent); border-bottom: 1px solid var(--line); }
+nav.main, #bellBtn, .cats, #promo { display: none !important; }
+.search input { height: 44px; border-radius: 999px; background: var(--surface); padding-left: 18px; font-size: 15px; }
+.btn { border-radius: 999px; min-height: 44px; }
+.btn.primary { background: var(--red); box-shadow: none; }
+.btn.gold, #buyBtn { background: var(--gold); border-color: var(--gold); color: #2b1700; font-weight: 700; }
+#buyBtn { height: 44px; padding: 0 18px; border-radius: 999px; border: 0; flex: 0 0 auto; }
+#userBtn { width: auto; height: 44px; border-radius: 999px; padding: 0 16px; gap: 6px; display: inline-flex; align-items: center; background: var(--surface); font-weight: 600; font-size: 14px; }
+#userBtn svg { width: 18px; height: 18px; }
+#userBtn.on { background: var(--surface); border-color: var(--line); }
+.dchips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 12px; }
+.dchips::-webkit-scrollbar { display: none; }
+.dchips button { flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 500; font-size: 15px; color: var(--fg); }
+.dchips button[aria-current="page"] { background: var(--red); border-color: var(--red); color: #fff; }
+/* Слайдер: голд нь нэг, хажуу талд нь бүдэг харагдана */
+.hero { height: auto; margin: 12px -16px 0; padding: 0; border-radius: 0; background: none; box-shadow: none; overflow: hidden; }
+#slides { display: flex; gap: 14px; transition: transform .55s ease; will-change: transform; }
+.slide { position: relative; inset: auto; flex: 0 0 min(86%, 760px); aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; opacity: .45; visibility: visible; transform: scale(.94); transition: opacity .5s, transform .5s; background: var(--surface); }
+.slide.on { opacity: 1; transform: none; }
+.slide::after { display: none; }
+.slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.slide .txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px; background: linear-gradient(transparent, rgba(2,4,10,.92)); display: flex; flex-direction: column; gap: 8px; align-items: flex-start; z-index: 2; }
+.slide h2 { font: 800 clamp(28px, 5vw, 48px)/1.05 var(--title); color: #fff; margin: 0; text-shadow: none; }
+.slide p { margin: 0; color: #e6ebf7; max-width: 52ch; font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dtag { font: 700 12px var(--ui); padding: 4px 10px; border-radius: 999px; background: var(--red); color: #fff; }
+.dtag.v { background: var(--gold); color: #2b1700; }
+.hero .nav { display: none !important; }
+.dots { position: static; translate: none; justify-content: center; margin: 12px 0; }
+.dots button { background: #213a6b; }
+.dots button[aria-current="true"] { width: 26px; background: var(--red); }
+@media (max-width: 720px) { .slide { aspect-ratio: 4 / 5; } .hero { height: auto; max-height: none; border-radius: 0; } }
+/* Үнийн баннер */
+.price { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 20px; background: linear-gradient(100deg,#0f3a8a,#071a40); border: 1px solid #2b5fc0; margin: 8px 0 0; }
+.price div { flex: 1 1 220px; } .price b { font: 800 20px var(--ui); } .price p { margin: 4px 0 0; color: #e3e8f5; }
+.price em { font-style: normal; color: var(--gold); font-weight: 800; }
+/* Эгнээ, карт */
+.row { margin-top: 30px; }
+.row-head h3 { font: 700 22px var(--ui); }
+.row-head h3::before { display: none; }
+.track { grid-auto-columns: clamp(128px, 28vw, 170px); gap: 12px; }
+.track.top { grid-auto-columns: clamp(170px, 40vw, 228px); }
+.poster { border-radius: 14px; box-shadow: none; }
+.poster .info { display: none; }
+.badge { left: 8px; right: auto; border-radius: 999px; background: var(--red); box-shadow: none; padding: 4px 10px; }
+.card { gap: 0; }
+.card .name { font: 600 14px/1.3 var(--ui); margin-top: 8px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.card .sub { color: var(--muted); font-size: 13px; }
+.card .prog { margin-top: 6px; }
+.card .left { margin-top: 2px; }
+/* Төрлөөр үзэх */
+.genres { display: flex; flex-wrap: wrap; gap: 8px; }
+.genres button { min-height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.genres button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+/* Топ 10 */
+.top10 { margin: 34px 0 0; padding: 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+.top10 .sh { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.top10 h2 { font: 700 22px var(--ui); margin: 0; } .top10 .sh small { color: var(--muted); }
+.rtabs { display: flex; gap: 8px; overflow-x: auto; margin: 12px 0; scrollbar-width: none; }
+.rtabs button { flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); }
+.rtabs button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.rlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.rli { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 14px; background: var(--surface-2); border: 0; text-align: left; width: 100%; }
+.rli .n { width: 34px; text-align: center; font: 800 24px var(--title); color: var(--muted); flex: none; }
+.rli:nth-child(-n+3) .n { color: var(--gold); }
+.rli .th { width: 48px; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; flex: none; background: var(--surface); }
+.rli .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rli b { font-weight: 600; font-size: 15px; display: block; } .rli small { color: var(--muted); font-size: 13px; }
+/* Доод цэс — бүх дэлгэц дээр */
+nav.mob { display: grid !important; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: color-mix(in srgb, var(--bg) 97%, transparent); border-top: 1px solid var(--line); padding: 0 0 env(safe-area-inset-bottom, 0px); }
+nav.mob button { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 0; font-size: 12px; color: var(--muted); }
+nav.mob button svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
+nav.mob button[aria-current="page"] { color: var(--red); }
+/* Дэлгэрэнгүй цонх */
+.d-title, #dTitle { font-family: var(--title) !important; }
+.ep.cur { background: #0a1733; }
+@media (max-width: 720px) { #buyBtn { padding: 0 14px; font-size: 14px; } #userBtn span { display: none; } #userBtn { width: 44px; padding: 0; justify-content: center; } }
+@media (max-width: 420px) { .brand img { height: 24px; } #buyBtn { padding: 0 12px; } }
+</style>
 </head>
 <body>
 
@@ -420,8 +502,17 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </label>
       <button class="icon-btn" id="bellBtn" aria-label="Мэдэгдэл"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+      <button id="buyBtn" type="button">Эрх авах</button>
       <button class="icon-btn" id="userBtn" aria-label="Нэвтрэх"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
     </div>
+    <nav class="dchips" aria-label="Ангилал">
+      <button data-view="home" aria-current="page">Бүгд</button>
+      <button data-view="series">Цуврал</button>
+      <button data-view="new">Шинэ</button>
+      <button data-view="top">Топ үзэлттэй</button>
+      <button data-jump="rank">Топ 10</button>
+      <button data-jump="genre">Төрөл</button>
+    </nav>
   </div>
   <div class="catmenu" id="catMenu" hidden></div>
   <div class="menu" id="menu" hidden>
@@ -440,8 +531,8 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
       <div id="slides"></div>
       <button class="nav prev" id="hPrev" aria-label="Өмнөх">‹</button>
       <button class="nav next" id="hNext" aria-label="Дараах">›</button>
-      <div class="dots" id="dots"></div>
     </section>
+    <div class="dots" id="dots"></div>
     <section class="cats" id="cats" aria-label="Ангилал"></section>
     <div id="rows"></div>
     <section class="promo" id="promo" hidden>
@@ -472,11 +563,10 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
 </main>
 
 <nav class="mob" aria-label="Цэс">
-  <button data-view="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Нүүр</button>
-  <button data-view="series"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></svg>Цуврал</button>
-  <button data-view="all"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Ангилал</button>
-  <button data-view="top"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Топ</button>
-  <button data-view="favs"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 5 6.6 5c2 0 3.5 1.1 5.4 3 1.9-1.9 3.4-3 5.4-3C20.7 5 23 8.3 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg>Жагсаалт</button>
+  <button data-view="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>Нүүр</button>
+  <button data-jump="genre"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Төрөл</button>
+  <button data-jump="rank"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/></svg>Топ</button>
+  <button data-me><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span id="meLbl">Нэвтрэх</span></button>
 </nav>
 
 <footer>
@@ -629,7 +719,7 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
-  const state = { movies: [], q: "", cat: "all", sort: store.get("kz.sort", "new"), view: "home", user: null, favs: new Set(), current: null, phone: "", pendingPlay: null, ents: [], progress: new Map(), plans: {}, pay: null, payTimer: null, hero: 0, heroTimer: null, kp: null, episodes: new Map() };
+  const state = { movies: [], q: "", cat: "all", sort: store.get("kz.sort", "new"), view: "home", user: null, favs: new Set(), current: null, phone: "", pendingPlay: null, ents: [], progress: new Map(), plans: {}, pay: null, payTimer: null, hero: 0, heroTimer: null, rd: 1, gsel: null, kp: null, episodes: new Map() };
 
   function toast(text) { const t = document.createElement("div"); t.className = "toast"; t.textContent = text; t.setAttribute("role", "status"); document.body.appendChild(t); setTimeout(() => t.remove(), 2400); }
 
@@ -683,7 +773,7 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
   });
   $("#ageNo").addEventListener("click", () => { ageNext = null; $("#ageDlg").close(); });
   function posterHTML(m, withBadges = true, priority = false) {
-    const badge = !withBadges ? "" : !m.has_video ? `<span class="badge soon">Удахгүй</span>` : isNew(m) ? `<span class="badge">Шинэ</span>` : "";
+    const badge = !withBadges ? "" : !m.has_video ? `<span class="badge soon">Удахгүй</span>` : m.featured ? `<span class="badge">Онцгой</span>` : isNew(m) ? `<span class="badge">Шинэ</span>` : "";
     return `<div class="poster${isAdult(m) && !adultOK() ? " adult" : ""}" style="--h1:${+m.hue1 || 340};--h2:${+m.hue2 || 260}">
       <div class="p-title">${esc(m.title)}</div>
       ${m.poster_url ? `<img src="${esc(m.poster_url)}" alt="" width="400" height="600" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">` : ""}
@@ -692,7 +782,7 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
       ${withBadges && meta(m) ? `<div class="info">${esc(meta(m))}</div>` : ""}
     </div>`;
   }
-  const cardHTML = (m) => `<button class="card" data-open="${m.id}" aria-label="${esc(m.title)}">${posterHTML(m)}<div class="name">${esc(m.title)}</div></button>`;
+  const cardHTML = (m) => `<button class="card" data-open="${m.id}" aria-label="${esc(m.title)}">${posterHTML(m)}<div class="name">${esc(m.title)}</div>${meta(m) ? `<small class="sub">${esc(meta(m))}</small>` : ""}</button>`;
   const trailerHTML = (m) => `<button class="card" data-trailer="${m.id}" aria-label="${esc(m.title)} — трейлер">${posterHTML(m, false).replace(/<\/div>\s*$/, `<span class="badge">▶ Трейлер</span><div class="play"><i>${playIc}</i></div></div>`)}<div class="name">${esc(m.title)}</div></button>`;
   const topHTML = (m, i) => `<div class="topcard"><span class="num" aria-hidden="true">${i + 1}</span>${cardHTML(m)}</div>`;
   const resumeHTML = (m) => {
@@ -736,41 +826,39 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
   const byTop = (a, b) => (b.views || 0) - (a.views || 0) || byNew(a, b);
   const BRAND_IMG = "img/brand-hero.jpg";
   function heroItems() {
-    return [{ id: "brand", brand: true, backdrop_url: BRAND_IMG }].concat([...state.movies].filter((m) => (m.backdrop_url || m.poster_url) && !isAdult(m)).sort((a, b) => (b.featured === true) - (a.featured === true) || byNew(a, b)).slice(0, 6));
+    return [...state.movies].filter((m) => (m.backdrop_url || m.poster_url) && !isAdult(m)).sort((a, b) => (b.featured === true) - (a.featured === true) || byNew(a, b)).slice(0, 6);
   }
+  const heroTag = (m) => m.featured ? `<span class="dtag">Онцгой</span>` : isNew(m) ? `<span class="dtag">Шинэ</span>` : (m.views || 0) > 0 ? `<span class="dtag v">Их үзэлттэй</span>` : "";
   function renderHero() {
     const items = heroItems();
     $("#hero").hidden = !items.length;
+    $("#dots").hidden = !items.length;
     if (!items.length) return;
     if (state.hero >= items.length) state.hero = 0;
     $("#slides").innerHTML = items.map((m, i) => {
       const on = i === state.hero, ti = on ? 0 : -1;
-      const bg = m.backdrop_url ? `<div class="bg" style="background-image:url('${esc(m.backdrop_url)}')"></div>`
-        : `<div class="bg blur" style="background-image:url('${esc(m.poster_url)}')"></div><img class="art" src="${esc(m.poster_url)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
-      if (m.brand) return `<div class="slide brand${on ? " on" : ""}" aria-hidden="${!on}">${bg}
-        <div class="cap">
-          <div class="go"><button class="btn primary" data-brandgo tabindex="${ti}">${playIc.replace("<svg", '<svg fill="currentColor"')} Үзэж эхлэх</button></div>
-        </div></div>`;
-      return `<div class="slide${on ? " on" : ""}" data-open="${m.id}" aria-hidden="${!on}">${bg}
-        <div class="cap">
-          <h2>${esc(m.title)}</h2>
-          <div class="chips-mini">${tagsOf(m).slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join("")}${m.age_rating ? `<span>${esc(m.age_rating)}</span>` : ""}</div>
-          <div class="go">
-            ${m.has_video ? `<button class="btn primary" data-play="${m.id}" tabindex="${ti}">${playIc.replace("<svg", '<svg fill="currentColor"')} Одоо үзэх</button>` : ""}
-            <button class="btn glass" data-open="${m.id}" tabindex="${ti}">ⓘ Дэлгэрэнгүй</button>
-          </div>
-        </div></div>`;
+      return `<div class="slide${on ? " on" : ""}" data-slide="${i}" aria-hidden="${!on}">
+        <img src="${esc(m.backdrop_url || m.poster_url)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
+        <div class="txt">${heroTag(m)}<h2>${esc(m.title)}</h2>${m.description ? `<p>${esc(m.description)}</p>` : ""}
+          <button class="btn primary" data-open="${m.id}" tabindex="${ti}">▶ Үзэх</button></div></div>`;
     }).join("");
     $("#dots").innerHTML = items.length > 1 ? items.map((_, i) => `<button data-dot="${i}" aria-label="${i + 1}-р слайд" aria-current="${i === state.hero}"></button>`).join("") : "";
-    $("#hPrev").hidden = $("#hNext").hidden = items.length < 2;
+    requestAnimationFrame(placeHero);
   }
+  function placeHero() {
+    const box = $("#hero"), tr = $("#slides"), cur = tr?.children[state.hero];
+    if (!cur || !box.clientWidth) return;
+    tr.style.transform = `translateX(${(box.clientWidth - cur.offsetWidth) / 2 - cur.offsetLeft}px)`;
+  }
+  addEventListener("resize", () => placeHero());
   function showSlide(i) {
     const n = heroItems().length; if (!n) return;
     state.hero = (i + n) % n;
     document.querySelectorAll("#slides .slide").forEach((s, k) => { const on = k === state.hero; s.classList.toggle("on", on); s.setAttribute("aria-hidden", !on); s.querySelectorAll("button").forEach((b) => (b.tabIndex = on ? 0 : -1)); });
     document.querySelectorAll("#dots button").forEach((d, k) => d.setAttribute("aria-current", k === state.hero));
+    placeHero();
   }
-  function startHero() { clearInterval(state.heroTimer); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; state.heroTimer = setInterval(() => { if (!document.hidden && state.view === "home") showSlide(state.hero + 1); }, 6500); }
+  function startHero() { clearInterval(state.heroTimer); if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; state.heroTimer = setInterval(() => { if (!document.hidden && state.view === "home" && !document.querySelector("dialog[open]")) showSlide(state.hero + 1); }, 4500); }
 
   function renderCats() {
     $("#cats").innerHTML = CATS.filter((c) => c.home).map((c) => `<button class="cat" data-cat="${esc(c.key)}" style="--c:${c.c}"><span class="ic" style="background:${c.c}22">${svg(c.icon)}</span>${esc(c.label)}</button>`).join("");
@@ -782,28 +870,54 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
     return `<section class="row"><div class="row-head"><h3>${esc(title)}</h3>${more ? `<button data-more="${esc(more)}">Бүгдийг үзэх ›</button>` : ""}</div>
       <div class="track-wrap"><button class="arrow l" data-scroll="-1" aria-label="Зүүн">‹</button><div class="track${kind === "top" ? " top" : ""}">${items.join("")}</div><button class="arrow r" data-scroll="1" aria-label="Баруун">›</button></div></section>`;
   }
+  function priceHTML() {
+    const ps = subPlans().filter((p) => p.amount >= 1000).sort((a, b) => a.amount - b.amount).slice(0, 3);
+    if (!ps.length) return "";
+    return `<section class="price"><div><b>Бүх кино, бүх цуврал</b><p>${ps.map((p) => `${esc(p.title.replace(/ багц$/i, ""))} <em>${fmt(p.amount)}</em>`).join(" · ")}${state.movies.some((m) => m.trailer_url) ? " · трейлер үнэгүй" : ""}</p></div><button class="btn gold" data-buy>Эрх авах</button></section>`;
+  }
+  const genreList = () => {
+    const c = new Map();
+    state.movies.forEach((m) => tagsOf(m).forEach((t) => { if (!/18/.test(t)) c.set(t, (c.get(t) || 0) + 1); }));
+    return [...c.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+  };
+  function genreRow() {
+    const gs = genreList(); if (!gs.length) return "";
+    if (!gs.includes(state.gsel)) state.gsel = gs[0];
+    const list = state.movies.filter((m) => tagsOf(m).includes(state.gsel)).sort(byNew);
+    return `<div class="genres">${gs.map((g) => `<button data-g="${esc(g)}" aria-pressed="${g === state.gsel}">${esc(g)}</button>`).join("")}</div>
+      <div class="track-wrap" style="margin-top:14px"><div class="track">${list.map(cardHTML).join("")}</div></div>`;
+  }
   function renderRows() {
-    $("#homeView").appendChild($("#promo")); // дахин зурахад баннер устахгүй
     const all = state.movies;
-    // 18+ (бүдгэрсэн) кинонуудыг эгнээ бүрийн төгсгөлд харуулна
     const adultLast = (l) => [...l.filter((m) => !isAdult(m)), ...l.filter((m) => isAdult(m))];
+    let html = priceHTML();
     const cont = [...state.progress.values()].map((r) => all.find((m) => m.id === r.movie_id)).filter((m) => m && m.has_video);
-    let html = cont.length ? rowHTML("Үргэлжлүүлж үзэх", cont, null, "resume") : "";
-    const newest = [...all].sort(byNew);
-    html += rowHTML("Шинээр нэмэгдсэн", [...newest.filter((m) => !isAdult(m)).slice(0, 16), ...newest.filter((m) => isAdult(m)).slice(0, 4)], "new");
-    html += rowHTML("Трейлер", adultLast(all.filter((m) => m.trailer_url).sort(byNew).slice(0, 20)), null, "trailer");
+    if (cont.length) html += rowHTML("Үргэлжлүүлж үзэх", cont, null, "resume");
+    html += rowHTML("Шинээр нэмэгдсэн", adultLast([...all].sort(byNew).slice(0, 20)), "new");
+    html += rowHTML("Онцлох кино", adultLast(all.filter((m) => m.featured).sort(byNew)), null);
     const top = [...all].filter((m) => m.views > 0).sort(byTop).slice(0, 10);
     html += rowHTML("Топ үзэлттэй", adultLast(top.length >= 3 ? top : [...all].sort(byTop).slice(0, 10)), "top", "top");
-    html += '<div id="promoSlot"></div>';
-    html += rowHTML("Цуврал", adultLast(all.filter((m) => m.kind === "series").sort(byNew)), "series");
     if (state.user && state.favs.size) html += rowHTML("Миний жагсаалт", all.filter((m) => state.favs.has(m.id)), "favs");
-    CATS.filter((c) => !["new", "series", "all"].includes(c.key)).forEach((c) => {
-      const l = all.filter((m) => matchCat(m, c.key)); if (l.length >= 3) html += rowHTML(c.label, adultLast(l.sort(byNew)), "cat:" + c.key);
-    });
-    if (!all.length) html = `<div class="empty" style="margin-top:30px">Удахгүй шинэ кино, цуврал нэмэгдэнэ.</div><div id="promoSlot"></div>`;
+    if (all.length) {
+      html += `<section class="row" id="genre"><div class="row-head"><h3>Төрлөөр үзэх</h3></div><div id="genreBox">${genreRow()}</div></section>`;
+      html += `<section class="top10" id="rank"><div class="sh"><h2>Топ 10</h2><small id="rsub"></small></div>
+        <div class="rtabs" id="rtabs">${[[1, "Өнөөдөр"], [7, "7 хоног"], [30, "Сар"], [365, "Жил"]].map(([d, l]) => `<button data-rd="${d}" aria-pressed="${d === state.rd}">${l}</button>`).join("")}</div>
+        <div class="rlist" id="rlist"></div></section>`;
+    } else html += `<div class="empty" style="margin-top:30px">Удахгүй шинэ кино, цуврал нэмэгдэнэ.</div>`;
     $("#rows").innerHTML = html;
-    const promo = $("#promo"); promo.hidden = !subPlans().length;
-    const slot = $("#promoSlot"); if (slot) slot.replaceWith(promo);
+    if (all.length) paintRank(state.rd);
+  }
+  const rankCache = {};
+  async function paintRank(days) {
+    state.rd = days;
+    const sub = $("#rsub"); if (sub) sub.textContent = { 1: "Өнөөдрийн", 7: "7 хоногийн", 30: "Сарын", 365: "Жилийн" }[days] + " хамгийн их үзсэн";
+    document.querySelectorAll("#rtabs button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.rd === days));
+    let cnt = rankCache[days];
+    if (!cnt && sb) { const { data } = await sb.rpc("top_movies", { _days: days }); cnt = {}; (data || []).forEach((r) => (cnt[r.movie_id] = Number(r.n))); rankCache[days] = cnt; }
+    if (state.rd !== days || !$("#rlist")) return;
+    cnt = cnt || {};
+    const ord = state.movies.filter((m) => !isAdult(m)).map((m) => [cnt[m.id] || 0, m]).sort((a, b) => b[0] - a[0] || (b[1].views || 0) - (a[1].views || 0) || byNew(a[1], b[1])).slice(0, 10);
+    $("#rlist").innerHTML = ord.map(([n, m], k) => `<button class="rli" data-open="${m.id}"><span class="n">${k + 1}</span><span class="th">${m.poster_url ? `<img src="${esc(m.poster_url)}" alt="" loading="lazy">` : ""}</span><span style="min-width:0"><b>${esc(m.title)}</b><small>${n ? n.toLocaleString("en-US") + " хүн үзсэн" : esc(meta(m))}</small></span></button>`).join("");
   }
   const VIEWS = { all: "Бүх кино", new: "Шинээр нэмэгдсэн", series: "Цуврал", top: "Топ үзэлттэй", favs: "Миний жагсаалт" };
   function visible() {
@@ -1301,7 +1415,8 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
     ub.classList.toggle("on", !!u);
     ub.setAttribute("aria-label", u ? "Миний бүртгэл" : "Нэвтрэх");
     const label = u ? (u.email || (u.phone ? "+" + u.phone : "")) : "";
-    ub.innerHTML = u ? esc((u.user_metadata?.full_name || label || "?").trim().charAt(0).toUpperCase()) : '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+    ub.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>' + `<span>${u ? "Миний бүртгэл" : "Нэвтрэх"}</span>`;
+    const ml = $("#meLbl"); if (ml) ml.textContent = u ? "Бүртгэл" : "Нэвтрэх";
     $("#who").textContent = label;
   }
   async function onUser(user) {
@@ -1351,6 +1466,19 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
   $("#bellBtn").addEventListener("click", () => toast("Шинэ мэдэгдэл алга"));
   $("#menuPlans").addEventListener("click", openSubPaywall);
   $("#promoBtn").addEventListener("click", openSubPaywall);
+  $("#buyBtn").addEventListener("click", openSubPaywall);
+  document.addEventListener("click", (e) => {
+    const t = (q) => e.target.closest(q); let el;
+    if ((el = t("[data-buy]"))) { e.preventDefault(); openSubPaywall(); return; }
+    if ((el = t("[data-me]"))) { e.preventDefault(); e.stopPropagation(); if (!state.user) { openAuth(); return; } scrollTo({ top: 0, behavior: "smooth" }); $("#menu").hidden = false; return; }
+    if ((el = t("[data-g]"))) { state.gsel = el.dataset.g; $("#genreBox").innerHTML = genreRow(); return; }
+    if ((el = t("[data-rd]"))) { paintRank(+el.dataset.rd); return; }
+    if ((el = t("[data-jump]"))) {
+      e.preventDefault(); const id = el.dataset.jump;
+      const go = () => { const x = document.getElementById(id); if (x) x.scrollIntoView({ behavior: "smooth", block: "start" }); };
+      if (state.view !== "home" || state.q.trim()) { setView("home"); setTimeout(go, 350); } else go();
+    }
+  }, true);
   $("#logoutBtn").addEventListener("click", async () => { $("#menu").hidden = true; await sb?.auth.signOut(); toast("Гарлаа"); });
   $("#yr").textContent = new Date().getFullYear();
   if (cfg.FB_PAGE_URL) $("#fbLink").href = cfg.FB_PAGE_URL; else $("#fbLink").closest("div").hidden = true;
