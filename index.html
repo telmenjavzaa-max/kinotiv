@@ -785,7 +785,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     const badge = !withBadges ? "" : !m.has_video ? `<span class="badge soon">Удахгүй</span>` : m.featured ? `<span class="badge">Онцгой</span>` : isNew(m) ? `<span class="badge">Шинэ</span>` : "";
     return `<div class="poster${isAdult(m) && !adultOK() ? " adult" : ""}" style="--h1:${+m.hue1 || 340};--h2:${+m.hue2 || 260}">
       <div class="p-title">${esc(m.title)}</div>
-      ${m.poster_url ? `<img src="${esc(m.poster_url)}" alt="" width="400" height="600" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">` : ""}
+      ${m.poster_url ? `<img src="${esc(m.poster_url)}" alt="" width="400" height="600"${m.poster_pos ? ` style="object-position:${esc(m.poster_pos)}"` : ""} ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">` : ""}
       ${badge}${isAdult(m) ? `<span class="age18">18+</span>` : ""}
       ${withBadges ? `<div class="play"><i>${playIc}</i></div>` : ""}
       ${withBadges && meta(m) ? `<div class="info">${esc(meta(m))}</div>` : ""}
@@ -848,7 +848,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     $("#slides").innerHTML = items.map((m, i) => {
       const on = i === state.hero, ti = on ? 0 : -1;
       return `<div class="slide${on ? " on" : ""}" data-slide="${i}" aria-hidden="${!on}">
-        <img src="${esc(m.backdrop_url || m.poster_url)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
+        <img src="${esc(m.backdrop_url || m.poster_url)}" alt=""${(m.backdrop_url ? m.backdrop_pos : m.poster_pos) ? ` style="object-position:${esc(m.backdrop_url ? m.backdrop_pos : m.poster_pos)}"` : ""} ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">
         <div class="txt">${heroTag(m)}<h2>${esc(m.title)}</h2>${m.description ? `<p>${esc(m.description)}</p>` : ""}
           <button class="btn primary" data-open="${m.id}" tabindex="${ti}">▶ Үзэх</button></div></div>`;
     }).join("");
@@ -1012,7 +1012,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
         <div class="now-playing"><span><b>${esc(m.title)}</b>${playing.trailer ? " · Трейлер" : ""}${playing.episode ? ` · ${playing.episode.season > 1 ? playing.episode.season + "-р улирал, " : ""}${playing.episode.number}-р анги` : ""}</span>
         ${playing.next ? `<button class="btn" data-playep="${playing.next.id}">Дараагийн анги ›</button>` : ""}</div>
         <div class="play-note" style="margin:10px 0 4px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,170,60,.45);background:rgba(255,170,60,.1);font-size:13.5px;line-height:1.45">⚠️ Видео тоглохгүй, алдаа заавал <b>Google Chrome</b> хөтчөөр үзнэ үү. Манай тоглуулагч <b>Mi Browser, Opera, Huawei Browser, UC Browser</b> болон Facebook/Messenger доторх хөтөч дээр тоглогдохгүй.${/Android/i.test(navigator.userAgent) ? ` <a href="#" data-openchrome="${m.id}" style="font-weight:800;text-decoration:underline">Chrome-оор нээх ›</a>` : ""}</div>`
-        : `<div class="d-hero" style="${m.backdrop_url || m.poster_url ? `background-image:url('${esc(m.backdrop_url || m.poster_url)}')` : ""}"></div>`}
+        : `<div class="d-hero" style="${m.backdrop_url || m.poster_url ? `background-image:url('${esc(m.backdrop_url || m.poster_url)}')${(m.backdrop_url ? m.backdrop_pos : m.poster_pos) ? `;background-position:${esc(m.backdrop_url ? m.backdrop_pos : m.poster_pos)}` : ""}` : ""}"></div>`}
       ${playing ? "" : `<div class="d-head">${posterHTML(m, false)}<div style="min-width:0">
           <h2 id="dTitle">${esc(m.title)}</h2>
           <div class="facts">${[m.year, m.kind === "series" ? `${eps.length} анги` : m.runtime ? dur(m.runtime) : "", m.age_rating, ...tagsOf(m)].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join("")}</div>

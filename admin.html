@@ -121,6 +121,9 @@ dialog::backdrop { background: #000c; }
 .tagpick button[aria-pressed="true"] { background: var(--brass); color: #fff; border-color: var(--brass); }
 @media (max-width: 760px) { .ep-row { grid-template-columns: 56px 56px minmax(0, 1fr) auto; } .ep-row .ep-title, .ep-row .ep-rt { display: none; } .ep-row .ep-url { grid-column: 1 / -2; } .ep-head { display: none; } }
 @media (max-width: 640px) { .edit-grid { grid-template-columns: 1fr; } .poster-box { max-width: 160px; } }
+.pospad { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.pospad button { width: 34px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font-size: 13px; cursor: pointer; }
+.pospad button:hover { border-color: var(--accent, #2d7dff); }
 </style>
 </head>
 <body>
@@ -280,6 +283,7 @@ dialog::backdrop { background: #000c; }
     <div class="edit-grid">
       <div class="poster-box">
         <img id="ePosterImg" alt="Постер">
+        <div class="pospad" data-pad="poster"><span>Зургийн байрлал:</span><button type="button" data-mv="l" aria-label="Зүүн тийш">◀</button><button type="button" data-mv="u" aria-label="Дээш">▲</button><button type="button" data-mv="d" aria-label="Доош">▼</button><button type="button" data-mv="r" aria-label="Баруун тийш">▶</button><button type="button" data-mv="0" aria-label="Голлуулах">⟲</button></div>
         <label class="btn sm" for="ePosterFile" style="justify-content:center">Постер оруулах</label>
         <input id="ePosterFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
         <span class="hint">Босоо, харьцаа 2:3 (жишээ 800×1200). 5MB хүртэл.</span>
@@ -307,6 +311,7 @@ dialog::backdrop { background: #000c; }
         <div class="backdrop-box f" style="display:grid;gap:6px">
           <span style="font-size:12px;color:var(--muted)">Слайдерын өргөн зураг (заавал биш, 16:7, жишээ 1600×700)</span>
           <img id="eBackImg" alt="" hidden>
+          <div class="pospad" data-pad="back"><span>Зургийн байрлал:</span><button type="button" data-mv="l" aria-label="Зүүн тийш">◀</button><button type="button" data-mv="u" aria-label="Дээш">▲</button><button type="button" data-mv="d" aria-label="Доош">▼</button><button type="button" data-mv="r" aria-label="Баруун тийш">▶</button><button type="button" data-mv="0" aria-label="Голлуулах">⟲</button></div>
           <span style="display:flex;gap:8px"><label class="btn sm" for="eBackFile">Өргөн зураг оруулах</label><button type="button" class="btn sm" id="eBackClear" hidden>Хасах</button></span>
           <input id="eBackFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
         </div>
@@ -595,6 +600,7 @@ dialog::backdrop { background: #000c; }
     $("#eAge").value = m?.age_rating || "";
     $("#eOngoing").checked = !!m?.ongoing;
     state.tags = [...(m?.tags || [])]; renderTags();
+    state.pos = { poster: parsePos(m?.poster_pos), back: parsePos(m?.backdrop_pos) }; applyPos();
     $("#eBackImg").hidden = !m?.backdrop_url; $("#eBackImg").src = m?.backdrop_url || ""; $("#eBackClear").hidden = !m?.backdrop_url; $("#eBackFile").value = "";
     $("#eTitleIn").value = m?.title || "";
     $("#eYear").value = m?.year || new Date().getFullYear();
@@ -622,6 +628,15 @@ dialog::backdrop { background: #000c; }
     if (f.size > 6 * 1024 * 1024) { $("#eMsg").className = "msg err"; $("#eMsg").textContent = "Зураг 6MB-аас бага байх ёстой."; e.target.value = ""; return; }
     state.backFile = f; state.backClear = false; $("#eBackImg").src = URL.createObjectURL(f); $("#eBackImg").hidden = false; $("#eBackClear").hidden = false;
   });
+  function parsePos(v) { const m = /^(\d+)% (\d+)%$/.exec(v || ""); return m ? [+m[1], +m[2]] : [50, 50]; }
+  const posStr = (p) => (p[0] === 50 && p[1] === 50 ? null : `${p[0]}% ${p[1]}%`);
+  function applyPos() { $("#ePosterImg").style.objectPosition = `${state.pos.poster[0]}% ${state.pos.poster[1]}%`; $("#eBackImg").style.objectPosition = `${state.pos.back[0]}% ${state.pos.back[1]}%`; }
+  document.querySelectorAll(".pospad").forEach((pad) => pad.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-mv]"); if (!b) return;
+    const p = state.pos[pad.dataset.pad], d = b.dataset.mv, st = 10, cl = (v) => Math.max(0, Math.min(100, v));
+    if (d === "l") p[0] = cl(p[0] - st); if (d === "r") p[0] = cl(p[0] + st); if (d === "u") p[1] = cl(p[1] - st); if (d === "d") p[1] = cl(p[1] + st); if (d === "0") { p[0] = 50; p[1] = 50; }
+    applyPos();
+  }));
   $("#eBackClear").addEventListener("click", () => { state.backFile = null; state.backClear = true; $("#eBackImg").hidden = true; $("#eBackClear").hidden = true; $("#eBackFile").value = ""; });
 
   // ---------- Ангиуд ----------
@@ -733,6 +748,8 @@ dialog::backdrop { background: #000c; }
         age_rating: $("#eAge").value.trim() || null,
         tags: state.tags,
         trailer_url: trailer || null,
+        poster_pos: posStr(state.pos.poster),
+        backdrop_pos: posStr(state.pos.back),
         ongoing: $("#eKind").value === "series" && $("#eOngoing").checked,
       };
       if ($("#eKind").value === "series") row.runtime = null;
