@@ -507,7 +507,7 @@ dialog::backdrop { background: #000c; }
     gEdit = g || null; $("#gMsg").textContent = "";
     $("#gName").value = g?.name || ""; $("#gSlug").value = g?.slug || ""; $("#gCols").value = String(g?.mobile_cols || 2);
     $("#gSort").value = g?.sort ?? (state.genres.length + 1); $("#gStyle").value = g?.style || "row";
-    $("#gActive").checked = g ? g.active : true; $("#gHome").checked = !!g?.show_home; $("#gFeat").checked = !!g?.featured;
+    $("#gActive").checked = g ? g.active : true; $("#gHome").checked = g ? !!g.show_home : true; $("#gFeat").checked = !!g?.featured;
     $("#gName").focus();
   }
   $("#gNew").addEventListener("click", () => gShow("form"));

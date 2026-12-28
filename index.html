@@ -904,10 +904,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     return `<section class="price"><div><b>Бүх кино нэг эрхээр</b><p>${ps.map((p) => `${esc(p.title.replace(/ багц$/i, ""))} <em>${fmt(p.amount)}</em>`).join(" · ")}${state.movies.some((m) => m.trailer_url) ? " · трейлер үнэгүй" : ""}</p></div><button class="btn gold" data-buy>Эрх авах</button></section>`;
   }
   const genreList = () => {
-    if (state.genres && state.genres.length) return state.genres.map((g) => g.name).filter((n) => state.movies.some((m) => tagsOf(m).includes(n)));
-    const c = new Map();
-    state.movies.forEach((m) => tagsOf(m).forEach((t) => { if (!/18/.test(t) && !/^цуврал$/i.test(t)) c.set(t, (c.get(t) || 0) + 1); }));
-    return [...c.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+    return (state.genres || []).map((g) => g.name).filter((n) => state.movies.some((m) => tagsOf(m).includes(n)));
   };
   function genreRow() {
     const gs = genreList(); if (!gs.length) return "";
@@ -919,12 +916,12 @@ nav.mob button[aria-current="page"] { color: var(--red); }
   function genreSection(g, all) {
     const list = all.filter((m) => tagsOf(m).includes(g.name)).sort(byNew);
     if (!list.length) return "";
-    const head = `<div class="row-head"><h3>${esc(g.name)}</h3><button data-g="${esc(g.name)}" data-jump="genre">Бүгд ›</button></div>`;
+    const head = `<div class="row-head"><h3>${esc(g.name)}</h3></div>`;
     if (g.featured) {
-      return `<section class="row gsec feat">${head}<div class="fgrid">${list.slice(0, 10).map((m, i) => `<button class="fcard" data-open="${m.id}"><span class="fn">${i + 1}</span><span class="fimg">${m.poster_url ? `<img src="${esc(m.poster_url)}" alt="" loading="lazy">` : ""}</span><span class="ftx"><b>${esc(m.title)}</b>${m.description ? `<small>${esc(m.description)}</small>` : ""}<span class="ftags">${tagsOf(m).slice(0, 3).map((t) => `<i>${esc(t)}</i>`).join("")}</span></span></button>`).join("")}</div></section>`;
+      return `<section class="row gsec feat" data-gs>${head}<div class="fgrid">${list.slice(0, 10).map((m, i) => `<button class="fcard" data-open="${m.id}"><span class="fn">${i + 1}</span><span class="fimg">${m.poster_url ? `<img src="${esc(m.poster_url)}" alt="" loading="lazy">` : ""}</span><span class="ftx"><b>${esc(m.title)}</b>${m.description ? `<small>${esc(m.description)}</small>` : ""}<span class="ftags">${tagsOf(m).slice(0, 3).map((t) => `<i>${esc(t)}</i>`).join("")}</span></span></button>`).join("")}</div></section>`;
     }
-    if (g.style === "grid") return `<section class="row gsec">${head}<div class="ggrid" style="--mc:${g.mobile_cols || 2}">${list.map(cardHTML).join("")}</div></section>`;
-    return `<section class="row gsec">${head}<div class="track-wrap"><div class="track" style="--mc:${g.mobile_cols || 2}">${list.map(cardHTML).join("")}</div></div></section>`;
+    if (g.style === "grid") return `<section class="row gsec" data-gs>${head}<div class="ggrid" style="--mc:${g.mobile_cols || 2}">${list.map(cardHTML).join("")}</div></section>`;
+    return `<section class="row gsec" data-gs>${head}<div class="track-wrap"><div class="track" style="--mc:${g.mobile_cols || 2}">${list.map(cardHTML).join("")}</div></div></section>`;
   }
   function renderRows() {
     const all = state.movies;
@@ -939,12 +936,13 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     if (state.user && state.favs.size) html += rowHTML("Миний жагсаалт", all.filter((m) => state.favs.has(m.id)), "favs");
     (state.genres || []).filter((g) => g.show_home || g.featured).forEach((g) => { html += genreSection(g, all); });
     if (all.length) {
-      html += `<section class="row" id="genre"><div class="row-head"><h3>Төрлөөр үзэх</h3></div><div id="genreBox">${genreRow()}</div></section>`;
       html += `<section class="top10" id="rank"><div class="sh"><h2>Топ 10</h2><small id="rsub"></small></div>
         <div class="rtabs" id="rtabs">${[[1, "Өнөөдөр"], [7, "7 хоног"], [30, "Сар"], [365, "Жил"]].map(([d, l]) => `<button data-rd="${d}" aria-pressed="${d === state.rd}">${l}</button>`).join("")}</div>
         <div class="rlist" id="rlist"></div></section>`;
     } else html += `<div class="empty" style="margin-top:30px">Удахгүй шинэ кино, цуврал нэмэгдэнэ.</div>`;
     $("#rows").innerHTML = html;
+    const gs = document.querySelector("#rows [data-gs]"); if (gs) gs.id = "genre";
+    document.querySelectorAll('[data-jump="genre"]').forEach((b) => (b.hidden = !gs));
     if (all.length) paintRank(state.rd);
   }
   const rankCache = {};
