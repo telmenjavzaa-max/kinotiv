@@ -894,7 +894,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
   function priceHTML() {
     const ps = subPlans().filter((p) => p.amount >= 1000).sort((a, b) => a.amount - b.amount).slice(0, 3);
     if (!ps.length) return "";
-    return `<section class="price"><div><b>Бүх кино, бүх цуврал</b><p>${ps.map((p) => `${esc(p.title.replace(/ багц$/i, ""))} <em>${fmt(p.amount)}</em>`).join(" · ")}${state.movies.some((m) => m.trailer_url) ? " · трейлер үнэгүй" : ""}</p></div><button class="btn gold" data-buy>Эрх авах</button></section>`;
+    return `<section class="price"><div><b>Бүх кино нэг эрхээр</b><p>${ps.map((p) => `${esc(p.title.replace(/ багц$/i, ""))} <em>${fmt(p.amount)}</em>`).join(" · ")}${state.movies.some((m) => m.trailer_url) ? " · трейлер үнэгүй" : ""}</p></div><button class="btn gold" data-buy>Эрх авах</button></section>`;
   }
   const genreList = () => {
     if (state.genres && state.genres.length) return state.genres.map((g) => g.name).filter((n) => state.movies.some((m) => tagsOf(m).includes(n)));
