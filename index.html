@@ -93,6 +93,7 @@ nav.mob { display: none; }
 .hero { position: relative; margin-top: 18px; height: clamp(320px, 40vw, 470px); border-radius: 20px; overflow: hidden; background: var(--surface); isolation: isolate; box-shadow: 0 30px 60px -30px #000; }
 .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s; cursor: pointer; }
 .slide.on { opacity: 1; visibility: visible; }
+.slide { pointer-events: none; } .slide.on { pointer-events: auto; }
 .slide .bg { position: absolute; inset: 0; background-size: cover; background-position: center 25%; }
 .slide .bg.blur { inset: -40px; filter: blur(30px) saturate(1.3) brightness(.55); }
 .slide .art { position: absolute; right: 8%; top: 0; height: 100%; width: auto; max-width: none; box-shadow: 0 0 80px 10px #0009; }
@@ -1297,7 +1298,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
   function openPaywall(m) {
     stopPolling();
     const rent = rentPlan(), rentPrice = m.rent_price || rent?.amount;
-    $("#payBody").innerHTML = `<h2 id="pTitle">${esc(m.title)} үзэх</h2>
+    $("#payBody").innerHTML = `<div style="display:flex;gap:14px;align-items:center;margin-bottom:6px">${m.poster_url ? `<img src="${esc(m.poster_url)}" alt="" style="width:64px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;flex:none">` : ""}<div><small style="opacity:.7">Та энэ киног сонгосон байна:</small><h2 id="pTitle" style="margin:2px 0 0">«${esc(m.title)}»</h2></div></div>
       <p class="note">${m.kind === "series" ? "Бүх ангийг үзэхийн тулд багц эсвэл түрээс сонгоно уу." : "Багц эсвэл түрээс сонгоно уу."}</p>
       ${soonNote}
       ${rent && rentPrice ? planBtn(rent, m.id, m.kind === "series" ? "Зөвхөн энэ цуврал" : "Зөвхөн энэ кино", rentPrice, `${rent.hours} цагийн турш үзнэ`) : ""}
@@ -1472,7 +1473,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     render();
     if (user && !state.pinSetting) runPending();
   }
-  function runPending() { if (!state.user || !state.pendingPlay) return; const p = state.pendingPlay; state.pendingPlay = null; p.ep ? playEpisode(p.ep, p.id) : play(p.id); }
+  function runPending() { if (!state.user || !state.pendingPlay) return; const p = state.pendingPlay; state.pendingPlay = null; if (state.movies.some((x) => x.id === p.id)) openMovie(p.id); }
 
   // ---------- Үйлдлүүд ----------
   document.addEventListener("click", (e) => {
