@@ -1314,7 +1314,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     $("#payBody").innerHTML = `<h2 id="pTitle">Багц сонгох</h2><p class="note">Нэг багцаар бүх киног хязгааргүй үзээрэй.</p>${soonNote}
       ${stdPlans().length ? `<div class="pk-grid">${stdPlans().map((p) => pkCard(p, null)).join("")}</div>` : `<p class="note">Одоогоор идэвхтэй багц алга.</p>`}
       ${adultBlock(null)}
-      ${rent ? `<div class="pk-one"><b>Зөвхөн нэг кино</b><p class="pk-note">Кино бүр өөрийн үнэтэй бөгөөд ${rent.hours} цагийн турш үзэх эрх өгнө. Киноны хуудаснаас "Түрээслэх" дарна уу.</p></div>` : ""}
+      ${rent ? `<div class="pk-one"><b>Зөвхөн нэг кино</b><p class="pk-note">Нүүр хэсгээс хүссэн киногоо сонгоод үзнэ үү.</p></div>` : ""}
       <div class="msg" id="payMsg" role="status"></div>`;
     $("#payDlg").classList.add("wide");
     if (!$("#payDlg").open) $("#payDlg").showModal();
@@ -1327,10 +1327,13 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     const pl = state.plans[plan] || {};
     track("InitiateCheckout", { content_ids: [pl.kind === "rent" ? String(movieId) : plan], value: Number(pl.amount) || 0, currency: "MNT" });
     const ck = (n) => (document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)")) || [])[1] || "";
-    const { data, error } = await sb.functions.invoke("qpay", { body: { action: "create", plan, movie_id: movieId, fbp: ck("_fbp"), fbc: ck("_fbc") } });
+    const mk = () => sb.functions.invoke("qpay", { body: { action: "create", plan, movie_id: movieId, fbp: ck("_fbp"), fbc: ck("_fbc") } });
+    let { data, error } = await mk();
+    if (error || !data?.payment_id) { await new Promise((r) => setTimeout(r, 1500)); ({ data, error } = await mk()); }
     if (error || !data?.payment_id) {
-      let text = error?.message || "Алдаа гарлаа"; try { const j = await error.context.json(); if (j?.error) text = j.error; } catch {}
-      msg.className = "msg err"; msg.textContent = "Нэхэмжлэх үүсгэж чадсангүй: " + text;
+      let text = error?.message || ""; try { const j = await error.context.json(); if (j?.error) text = j.error; } catch {}
+      console.warn("qpay create", text);
+      msg.className = "msg"; msg.textContent = "Дахин дарж оролдоно уу.";
       document.querySelectorAll("[data-buy]").forEach((b) => (b.disabled = false)); return;
     }
     $("#payDlg").classList.remove("wide");
