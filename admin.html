@@ -468,6 +468,7 @@ dialog::backdrop { background: #000c; }
     $("#logout").hidden = false;
     const { data: isAdmin, error } = await sb.rpc("is_admin");
     if (error || !isAdmin) return gate("Эрх хүрэлцэхгүй", "Энэ аккаунтад админ эрх байхгүй байна.", false);
+    try { localStorage.setItem("adm_ok", "1"); } catch {}
     $("#gate").hidden = true; $("#app").hidden = false;
     await Promise.all([loadOverview(), loadMovies(), loadPlans()]); loadGenres();
   }
