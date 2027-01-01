@@ -387,6 +387,7 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
   .now-playing { padding: 10px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } #splash .kz-glint, #splash .kz-draw { display: none; } }
+.pk-h{margin:0 0 2px!important;font-size:clamp(26px,6vw,34px)!important;font-weight:900!important;letter-spacing:.3px;background:linear-gradient(180deg,#fff3c4 0%,#f3c45a 45%,#c98a1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:0 2px 18px rgba(240,184,96,.25)}.pk-sub{margin-top:0!important;color:#e9cf8f!important}
 </style>
 <style id="demo-skin">
 :root { --bg:#050b1a; --bg-2:#050b1a; --surface:#0c1730; --surface-2:#13214a; --line:#1f3566; --fg:#eef3ff; --muted:#9fb0cf; --red:#2d7dff; --red-2:#1d5fd6; --gold:#f4c15d; --ui: Rubik, system-ui, sans-serif; --title: "Playfair Display", Georgia, serif; --radius:14px; }
@@ -1311,7 +1312,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     if (PAY && !state.user) { openAuth("Багц авахын тулд эхлээд нэвтэрнэ үү."); return; }
     stopPolling();
     const rent = rentPlan();
-    $("#payBody").innerHTML = `<h2 id="pTitle">Багц сонгох</h2><p class="note">Нэг багцаар бүх киног хязгааргүй үзээрэй.</p>${soonNote}
+    $("#payBody").innerHTML = `<h2 id="pTitle" class="pk-h">Багц сонгох</h2><p class="note pk-sub">Нэг багцаар бүх киног хязгааргүй үзээрэй.</p>${soonNote}
       ${stdPlans().length ? `<div class="pk-grid">${stdPlans().map((p) => pkCard(p, null)).join("")}</div>` : `<p class="note">Одоогоор идэвхтэй багц алга.</p>`}
       ${adultBlock(null)}
       ${rent ? `<div class="pk-one"><b>Зөвхөн нэг кино</b><p class="pk-note">Нүүр хэсгээс хүссэн киногоо сонгоод үзнэ үү.</p></div>` : ""}
