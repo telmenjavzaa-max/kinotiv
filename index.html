@@ -1320,7 +1320,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     $("#payBody").innerHTML = `<h2 id="pTitle" class="pk-h">Багц сонгох</h2><p class="note pk-sub">Нэг багцаар бүх киног хязгааргүй үзээрэй.</p>${soonNote}
       ${stdPlans().length ? `<div class="pk-grid">${stdPlans().map((p) => pkCard(p, null)).join("")}</div>` : `<p class="note">Одоогоор идэвхтэй багц алга.</p>`}
       ${adultBlock(null)}
-      ${rent ? `<button type="button" class="pk-one" id="pkOne" style="display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit"><span class="pk-pill">Нэг удаагийн үзэлт</span><b class="pk-one-t">Нэг кино үзэх</b><span class="pk-one-s">Сонгосон 1 киног ${rent.hours || 72} цагийн турш үзнэ.</span><span class="pk-one-c">Нүүр хэсгээс хүссэн киногоо үзээрэй.</span></button>` : ""}
+      ${rent ? `<button type="button" class="pk-one" id="pkOne" style="display:grid;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit"><span class="pk-pill">Нэг удаагийн үзэлт</span><b class="pk-one-t">Нэг кино үзэх</b><span class="pk-one-s">Сонгосон 1 киног ${rent.hours || 72} цагийн турш үзнэ.</span><span class="pk-one-c">Нүүр хэсгээс хүссэн киногоо үзээрэй.</span></button>` : ""}
       <div class="msg" id="payMsg" role="status"></div>`;
     $("#payDlg").classList.add("wide");
     if (!$("#payDlg").open) $("#payDlg").showModal();
