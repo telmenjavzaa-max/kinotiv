@@ -216,8 +216,12 @@ dialog { border: 1px solid var(--line); background: var(--bg-2); color: var(--fg
 .pk-18 { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; font-size: 22px; }
 .b18 { display: inline-grid; place-items: center; padding: 4px 12px; border-radius: 99px; background: linear-gradient(90deg, #ff7a59, #f2b766); color: #fff; font-size: 14px; font-weight: 800; }
 .pk-note { color: var(--muted); font-size: 13.5px; max-width: 620px; margin: 0; }
-.pk-one { display: grid; gap: 4px; padding: 16px 18px; border-radius: 14px; background: #1c1411; border: 1px solid #2a1f1a; }
-.pk-one b { font-size: 19px; font-weight: 600; }
+.pk-one { display: grid; gap: 6px; justify-items: start; padding: 18px 20px; border-radius: 16px; background: #150c0c; border: 1.5px solid #d9825b; margin-top: 4px; }
+.pk-one:hover { border-color: #f0a070; }
+.pk-pill { background: #f2c265; color: #1a1208; font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 999px; }
+.pk-one-t { font-size: 22px; font-weight: 800; color: #fff; margin-top: 2px; }
+.pk-one-s { color: #b9b3e6; font-size: 14.5px; }
+.pk-one-c { color: #fff; font-weight: 700; font-size: 14.5px; }
 /* Нас баталгаажуулах цонх */
 #ageDlg { width: min(560px, calc(100vw - 32px)); }
 .age { padding: 36px 28px 32px; text-align: center; display: grid; justify-items: center; gap: 12px; }
@@ -1316,7 +1320,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     $("#payBody").innerHTML = `<h2 id="pTitle" class="pk-h">Багц сонгох</h2><p class="note pk-sub">Нэг багцаар бүх киног хязгааргүй үзээрэй.</p>${soonNote}
       ${stdPlans().length ? `<div class="pk-grid">${stdPlans().map((p) => pkCard(p, null)).join("")}</div>` : `<p class="note">Одоогоор идэвхтэй багц алга.</p>`}
       ${adultBlock(null)}
-      ${rent ? `<button type="button" class="pk-one" id="pkOne" style="display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit"><b>Зөвхөн нэг кино ›</b><p class="pk-note">Нүүр хэсгээс хүссэн киногоо сонгоод үзнэ үү.</p></button>` : ""}
+      ${rent ? `<button type="button" class="pk-one" id="pkOne" style="display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit"><span class="pk-pill">Нэг удаагийн үзэлт</span><b class="pk-one-t">Нэг кино үзэх</b><span class="pk-one-s">Сонгосон 1 киног ${rent.hours || 72} цагийн турш үзнэ.</span><span class="pk-one-c">Нүүр хэсгээс хүссэн киногоо үзээрэй.</span></button>` : ""}
       <div class="msg" id="payMsg" role="status"></div>`;
     $("#payDlg").classList.add("wide");
     if (!$("#payDlg").open) $("#payDlg").showModal();
