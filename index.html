@@ -499,6 +499,20 @@ nav.mob button[aria-current="page"] { color: var(--red); }
 .brand img { height: 46px !important; width: auto !important; border-radius: 50%; }
 @media (max-width: 420px) { .brand img { height: 38px !important; } }
 </style>
+<style id="pk-compact">
+#payDlg .pk-grid{gap:8px!important;grid-template-columns:1fr!important}
+#payDlg .pk,#payDlg .pk-one{padding:11px 14px!important;gap:1px!important;border-radius:14px!important;border:1px solid #3a2a22!important;background:#1c1411!important;margin-top:0!important}
+#payDlg .pk:hover:not([disabled]),#payDlg .pk-one:hover{border-color:#f0b860!important}
+#payDlg .pk .chips{margin-bottom:3px!important}
+#payDlg .pk .chip,#payDlg .pk-pill{font-size:11px!important;font-weight:700!important;padding:3px 10px!important;border-radius:99px!important;background:#f0b860!important;color:#1a1208!important}
+#payDlg .pk b,#payDlg .pk-one-t{font-size:17px!important;font-weight:700!important;color:#fff!important;margin:2px 0 0!important}
+#payDlg .pk .sub{font-size:12px!important}
+#payDlg .pk .pr{font-size:22px!important;margin-top:3px!important}
+#payDlg .pk .pr s{font-size:12px!important}
+#payDlg .pk small,#payDlg .pk-one-s,#payDlg .pk-one-c{font-size:12px!important;color:var(--muted)!important;font-weight:500!important}
+#payDlg .pk-one-c{color:#e9cf8f!important;font-weight:600!important}
+#payDlg .pk-sub{margin-bottom:8px!important}
+</style>
 </head>
 <body>
 <div id="pcblock" style="display:none;position:fixed;inset:0;z-index:2147483647;background:#0b0908;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:system-ui,-apple-system,sans-serif"><div><div style="font-size:56px;line-height:1">📱</div><h2 style="margin:16px 0 8px;font-size:24px">Та утаснаасаа нэвтэрнэ үү</h2><p style="opacity:.8;line-height:1.6;margin:0">Энэ сайтыг зөвхөн гар утсаар үзэх боломжтой.<br>Утасныхаа браузерт <b>kinotiv.com</b> гэж бичээд орно уу.</p></div></div>
@@ -1026,7 +1040,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
     else if (m.kind === "series") {
       const ep = curEp || firstEp;
       if (ep) mainBtn = `<button class="btn primary" data-playep="${ep.id}">${playIc.replace("<svg", '<svg fill="currentColor"')} ${curEp ? "Үргэлжлүүлэх" : "Үзэх"} · ${ep.season > 1 ? ep.season + "-р улирал, " : ""}${ep.number}-р анги</button>`;
-    } else mainBtn = `<button class="btn primary" data-play="${m.id}">${playIc.replace("<svg", '<svg fill="currentColor"')} ${resumeAt ? "Үргэлжлүүлэх · " + clock(resumeAt) : "Одоо үзэх"}</button>`;
+    } else mainBtn = `<button class="btn primary" data-play="${m.id}">${playIc.replace("<svg", '<svg fill="currentColor"')} ${resumeAt ? "Үргэлжлүүлэх · " + clock(resumeAt) : "Бүтэн үзэх"}</button>`;
     const epList = eps.filter((e) => e.season === selSeason).map((e) => {
       const isCur = playing?.episode?.id === e.id, seen = pr?.episode_id === e.id;
       return `<button class="ep${isCur ? " cur" : ""}" data-playep="${e.id}"><span class="n">${e.number}</span><span style="min-width:0"><span class="t">${esc(e.title || `${e.number}-р анги`)}</span><span class="s">${e.runtime ? dur(e.runtime) : ""}</span></span><span class="r${seen ? " pg" : ""}">${isCur ? "Тоглож байна" : seen ? "Үргэлжлүүлэх" : "▶"}</span></button>`;
@@ -1044,7 +1058,7 @@ nav.mob button[aria-current="page"] { color: var(--red); }
       <div class="d-body">
         ${playing ? `<h2 id="dTitle" class="sec-title">${esc(m.title)}</h2>` : ""}
         ${m.description ? `<p>${esc(m.description)}</p>` : ""}
-        <div class="actions">${playing ? "" : mainBtn}${!playing && m.trailer_url ? `<button class="btn" data-trailer="${m.id}">▶ Трейлер</button>` : ""}${playing?.trailer && m.has_video ? `<button class="btn primary" data-play="${m.id}">${playIc.replace("<svg", '<svg fill="currentColor"')} Бүтэн киног үзэх</button>` : ""}<button class="btn" data-fav="${m.id}">${state.favs.has(m.id) ? "★ Жагсаалтаас хасах" : "☆ Миний жагсаалтад"}</button></div>
+        <div class="actions">${!playing && m.trailer_url ? `<button class="btn" data-trailer="${m.id}">▶ Трейлер</button>` : ""}${playing ? "" : mainBtn}${playing?.trailer && m.has_video ? `<button class="btn primary" data-play="${m.id}">${playIc.replace("<svg", '<svg fill="currentColor"')} Бүтэн киног үзэх</button>` : ""}<button class="btn" data-fav="${m.id}">${state.favs.has(m.id) ? "★ Жагсаалтаас хасах" : "☆ Миний жагсаалтад"}</button></div>
         ${m.kind === "series" ? `<div style="display:grid;gap:12px">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 class="sec-title">Ангиуд</h3>
           ${seasons.length > 1 ? `<div class="seasons">${seasons.map((s) => `<button class="chip" data-season="${s}" aria-pressed="${s === selSeason}">${s}-р улирал</button>`).join("")}</div>` : ""}</div>
